@@ -1,0 +1,155 @@
+.app {
+  min-height: 100vh;
+  padding: 32px 16px 64px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+.app-header p {
+  color: #52616b;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d9dee4;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 6px 14px rgba(30, 41, 59, 0.08);
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.project-form {
+  display: grid;
+  gap: 12px;
+}
+
+.project-form label {
+  font-weight: 600;
+  color: #2f3c48;
+}
+
+.project-form input,
+.project-form textarea,
+.search-bar input {
+  width: 100%;
+  border: 1px solid #c9d1da;
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: #fdfdfd;
+}
+
+.project-form input:focus,
+.project-form textarea:focus,
+.search-bar input:focus {
+  outline: none;
+  border-color: #4c7cff;
+  box-shadow: 0 0 0 3px rgba(76, 124, 255, 0.15);
+}
+
+.project-form button {
+  width: 120px;
+  padding: 10px 12px;
+  border: 1px solid #4c7cff;
+  background-color: #4c7cff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.project-form button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(76, 124, 255, 0.2);
+}
+
+.search-bar {
+  margin-bottom: 16px;
+}
+
+.project-list {
+  display: grid;
+  gap: 12px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #f8fafc;
+}
+
+.project-icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #c9d1da;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: #6b7280;
+  background-color: #ffffff;
+}
+
+.project-details h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.project-details p {
+  color: #556371;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  color: #6b7280;
+  padding: 12px 0 4px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 24px 12px 48px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .project-card {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .project-icon {
+    width: 40px;
+    height: 40px;
+  }
+}
