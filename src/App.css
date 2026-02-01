@@ -49,7 +49,9 @@
 
 .project-form input,
 .project-form textarea,
-.search-bar input {
+.search-bar input,
+.project-edit-input,
+.project-edit-textarea {
   width: 100%;
   border: 1px solid #c9d1da;
   border-radius: 8px;
@@ -78,6 +80,38 @@
 }
 
 .project-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.project-form button,
+.project-actions button {
+  border: 1px solid #4c7cff;
+  background-color: #4c7cff;
+  color: #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.project-actions button {
+  font-size: 0.85rem;
+}
+
+.project-actions .btn-secondary {
+  background-color: #ffffff;
+  color: #3b4a59;
+  border-color: #c9d1da;
+}
+
+.project-actions .btn-danger {
+  background-color: #e25454;
+  border-color: #e25454;
+}
+
+.project-form button:disabled,
+.project-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   box-shadow: none;
@@ -125,6 +159,26 @@
 .project-details p {
   color: #556371;
   font-size: 0.9rem;
+}
+
+.project-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.project-edit-input,
+.project-edit-textarea {
+  margin-bottom: 8px;
+}
+
+.error-state {
+  color: #b42318;
+  background-color: #feeceb;
+  border: 1px solid #f5c2c7;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
 }
 
 .empty-state {
