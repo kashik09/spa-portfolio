@@ -15,6 +15,11 @@ A single-page React portfolio platform that lets you add projects, search them d
 npm install
 ```
 
+### Start the JSON server (db.json)
+```bash
+npm run server
+```
+
 ### Run the app
 ```bash
 npm run dev
@@ -31,5 +36,5 @@ npm run test
 - `src/__tests__` - Component tests.
 
 ## Notes
-- Projects are stored in local component state (no backend).
+- Project data is persisted in `db.json` using json-server.
 - The app is styled with plain CSS for easy customization.
