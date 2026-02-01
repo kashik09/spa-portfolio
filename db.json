@@ -2,18 +2,18 @@
   "projects": [
     {
       "id": 1,
-      "title": "Project 1",
-      "description": "Description of the project"
+      "title": "Aurora Travel",
+      "description": "A responsive landing page for a boutique travel agency with curated itineraries and booking CTAs."
     },
     {
       "id": 2,
-      "title": "Project 2",
-      "description": "Description of the project"
+      "title": "Pulse Fitness",
+      "description": "A clean dashboard for a fitness studio showing class schedules, trainer bios, and membership plans."
     },
     {
       "id": 3,
-      "title": "Project 3",
-      "description": "Description of the project"
+      "title": "Lumen Studio",
+      "description": "A portfolio site for a creative studio featuring case studies, testimonials, and a contact funnel."
     }
   ]
 }
