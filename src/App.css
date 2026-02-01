@@ -108,16 +108,34 @@
   background-color: #f8fafc;
 }
 
-.project-icon {
+.project-placeholder {
   width: 48px;
   height: 48px;
   border: 1px solid #c9d1da;
   border-radius: 10px;
-  display: grid;
-  place-items: center;
-  font-size: 1.5rem;
-  color: #6b7280;
   background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-placeholder::before,
+.project-placeholder::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70%;
+  height: 2px;
+  background-color: #98a2b3;
+  transform-origin: center;
+}
+
+.project-placeholder::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.project-placeholder::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .project-details h3 {
@@ -148,7 +166,7 @@
     grid-template-columns: 40px 1fr;
   }
 
-  .project-icon {
+  .project-placeholder {
     width: 40px;
     height: 40px;
   }
