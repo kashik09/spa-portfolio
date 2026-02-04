@@ -1,6 +1,7 @@
+import { memo } from 'react'
 import ProjectCard from './ProjectCard'
 
-export default function ProjectList({ projects, onDelete, onUpdate }) {
+function ProjectList({ projects, onDelete, onUpdate, operationLoading }) {
   if (projects.length === 0) {
     return <p className="empty-state">No projects match your search.</p>
   }
@@ -13,8 +14,12 @@ export default function ProjectList({ projects, onDelete, onUpdate }) {
           project={project}
           onDelete={onDelete}
           onUpdate={onUpdate}
+          isDeleting={operationLoading === `delete-${project.id}`}
+          isUpdating={operationLoading === `update-${project.id}`}
         />
       ))}
     </div>
   )
 }
+
+export default memo(ProjectList)

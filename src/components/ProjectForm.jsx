@@ -1,23 +1,34 @@
-import { useState } from 'react'
+import { memo, useState, useCallback } from 'react'
 
-export default function ProjectForm({ onAddProject }) {
+function ProjectForm({ onAddProject, isSubmitting }) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
 
-  const canSubmit = title.trim().length > 0 && description.trim().length > 0
+  const canSubmit = title.trim().length > 0 && description.trim().length > 0 && !isSubmitting
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    if (!canSubmit) return
+  const handleSubmit = useCallback(
+    (event) => {
+      event.preventDefault()
+      if (!canSubmit) return
 
-    onAddProject({
-      title: title.trim(),
-      description: description.trim(),
-    })
+      onAddProject({
+        title: title.trim(),
+        description: description.trim(),
+      })
 
-    setTitle('')
-    setDescription('')
-  }
+      setTitle('')
+      setDescription('')
+    },
+    [canSubmit, onAddProject, title, description]
+  )
+
+  const handleTitleChange = useCallback((event) => {
+    setTitle(event.target.value)
+  }, [])
+
+  const handleDescriptionChange = useCallback((event) => {
+    setDescription(event.target.value)
+  }, [])
 
   return (
     <form className="project-form" onSubmit={handleSubmit}>
@@ -28,7 +39,7 @@ export default function ProjectForm({ onAddProject }) {
         type="text"
         placeholder="Project title"
         value={title}
-        onChange={(event) => setTitle(event.target.value)}
+        onChange={handleTitleChange}
       />
 
       <label htmlFor="project-description">Description</label>
@@ -38,12 +49,21 @@ export default function ProjectForm({ onAddProject }) {
         rows={3}
         placeholder="Describe your project"
         value={description}
-        onChange={(event) => setDescription(event.target.value)}
+        onChange={handleDescriptionChange}
       />
 
       <button type="submit" disabled={!canSubmit}>
-        Add
+        {isSubmitting ? (
+          <>
+            <span className="spinner spinner-small" aria-hidden="true"></span>
+            Adding...
+          </>
+        ) : (
+          'Add'
+        )}
       </button>
     </form>
   )
 }
+
+export default memo(ProjectForm)

@@ -1,4 +1,6 @@
-export default function SearchBar({ value, onChange }) {
+import { memo } from 'react'
+
+function SearchBar({ value, onChange }) {
   return (
     <div className="search-bar">
       <label htmlFor="search-projects" className="sr-only">
@@ -15,3 +17,5 @@ export default function SearchBar({ value, onChange }) {
     </div>
   )
 }
+
+export default memo(SearchBar)
