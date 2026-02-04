@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { act } from 'react'
 import App from '../App'
 
 const mockProjects = [
@@ -16,6 +17,7 @@ const createFetchResponse = (data) =>
 
 describe('Personal Project Showcase App', () => {
   beforeEach(() => {
+    jest.useFakeTimers()
     global.fetch = jest.fn((url, options = {}) => {
       if (!options.method || options.method === 'GET') {
         return createFetchResponse(mockProjects)
@@ -37,6 +39,7 @@ describe('Personal Project Showcase App', () => {
 
   afterEach(() => {
     jest.resetAllMocks()
+    jest.useRealTimers()
   })
 
   test('renders initial projects', async () => {
@@ -47,7 +50,7 @@ describe('Personal Project Showcase App', () => {
   })
 
   test('adds a new project', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     render(<App />)
 
     await screen.findByText('Project 1')
@@ -66,15 +69,22 @@ describe('Personal Project Showcase App', () => {
   })
 
   test('filters projects by search query', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     render(<App />)
 
     await screen.findByText('Project 1')
 
     await user.type(screen.getByLabelText('Search Projects'), 'Project 2')
 
-    expect(screen.getByText('Project 2')).toBeInTheDocument()
-    expect(screen.queryByText('Project 1')).not.toBeInTheDocument()
-    expect(screen.queryByText('Project 3')).not.toBeInTheDocument()
+    // Wait for debounce (300ms)
+    act(() => {
+      jest.advanceTimersByTime(300)
+    })
+
+    await waitFor(() => {
+      expect(screen.getByText('Project 2')).toBeInTheDocument()
+      expect(screen.queryByText('Project 1')).not.toBeInTheDocument()
+      expect(screen.queryByText('Project 3')).not.toBeInTheDocument()
+    })
   })
 })
